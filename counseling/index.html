@@ -10,21 +10,22 @@
 /* 레이아웃: 태블릿 가로 기준. 상단 바 + 단계 레일 + 한 화면에 한 가지 일. 흑백 기조에 코발트 한 색. */
 :root{
   --ink:#16171a; --paper:#f4f4f1; --card:#ffffff; --line:#d9d9d4; --mute:#6c6e73;
-  --accent:#1f47c9; --accent-soft:#e6ebfb; --good:#17794a; --warn:#b3261e; --skin:#efd2bd;
+  --accent:#806a3f; --accent-soft:#f4eee2; --gold:#baa072; --good:#17794a; --warn:#b3261e; --skin:#efd2bd;
   --display:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.02em;line-height:1.3}
 h1{font-size:28px} h2{font-size:21px} h3{font-size:17px}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:20px}
+.wrap{max-width:none;margin:0 auto;padding:20px clamp(20px,3vw,56px)}
+.card>p,.card>.stack>p{max-width:75ch}
 .top{background:var(--ink);color:#fff}
 .top .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-top:12px;padding-bottom:12px}
 .mark{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:.06em}
@@ -93,6 +94,56 @@ td.l,th.l{text-align:left}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
 .total{font-weight:700;letter-spacing:-.02em;font-size:30px;font-variant-numeric:tabular-nums}
 .login{max-width:560px;margin:5vh auto 0}
+.brandcard{background:#000;color:#fff;border:0;padding:0;gap:0;overflow:hidden}
+.bx{padding:clamp(44px,6vw,96px) clamp(24px,6vw,112px);border-bottom:1px solid rgba(255,255,255,.12)}
+.bx .eb{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold);padding-bottom:12px;border-bottom:1px solid rgba(186,160,114,.45);margin-bottom:36px}
+.bx h2{font-size:clamp(26px,3vw,44px);line-height:1.38;max-width:20em}
+.bx h2.hero{font-size:clamp(30px,4.2vw,64px);line-height:1.3;max-width:15em}
+.bx p{color:rgba(255,255,255,.72);max-width:58ch;margin-top:18px}
+.bx .wm{font-weight:700;letter-spacing:.22em;font-size:13px;margin-bottom:clamp(40px,7vw,110px)}
+.bx .wm span{color:var(--gold)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 32px;margin-top:44px}
+.nums div{border-top:1px solid rgba(255,255,255,.22);padding:22px 0 26px}
+.nums b{display:block;font-size:clamp(36px,4.2vw,64px);font-weight:700;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nums b small{font-size:.36em;color:var(--gold);margin-left:6px;letter-spacing:0}
+.nums span{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.62)}
+.way{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px 48px;margin-top:44px}
+.way i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+.way h3{font-size:21px;margin:10px 0 0}
+.way p{margin-top:10px}
+.sols{margin-top:36px}
+.sol{display:grid;grid-template-columns:64px minmax(220px,1fr) minmax(0,2fr);gap:8px 32px;align-items:baseline;padding:26px 0;border-top:1px solid rgba(255,255,255,.16)}
+.sol:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.sol>i{font-style:normal;color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.1em}
+.sol h3{font-size:22px}
+.sol h3 small{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.5);margin-bottom:4px}
+.sol p{margin:0;max-width:none}
+.sol p b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:44px}
+.ba figure{margin:0}
+.ba img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#1a1a1a}
+.ba figcaption{margin-top:12px;font-size:14px;color:rgba(255,255,255,.72);display:flex;justify-content:space-between}
+.ba figcaption i{font-style:normal;color:var(--gold);font-size:11px;letter-spacing:.14em;font-weight:700}
+.pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px;margin-top:40px}
+.pat div{border-top:1px solid rgba(186,160,114,.45);padding:18px 0 22px}
+.pat b{display:block;font-weight:600}
+.pat span{font-size:14px;color:rgba(255,255,255,.62)}
+.bfaq{margin-top:28px;max-width:900px}
+.bfaq details{border-bottom:1px solid rgba(255,255,255,.16);padding:20px 0}
+.bfaq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:17px}
+.bfaq summary::-webkit-details-marker{display:none}
+.bfaq summary::after{content:"+";color:var(--gold);font-weight:400}
+.bfaq details[open] summary::after{content:"\2013"}
+.bfaq p{margin-top:12px}
+.bx.end{text-align:center;border-bottom:0}
+.bx.end h2{margin:0 auto;max-width:none}
+.bx.end .ln{width:1px;height:56px;background:var(--gold);margin:0 auto 28px}
+.brandcard .foot{margin:0;padding:22px clamp(24px,6vw,112px);border-top:1px solid rgba(255,255,255,.14)}
+.brandcard .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.brandcard .btn.big{background:var(--gold);border-color:var(--gold);color:#181715}
+.brandcard .link{color:var(--gold)}
+.brandcard :focus-visible{outline-color:var(--gold)}
+@media (max-width:720px){.sol{grid-template-columns:1fr;gap:6px}}
 .banner{background:#fff7d6;border:1px solid #e6d58a;border-radius:4px;padding:8px 12px;font-size:13.5px}
 @media (max-width:520px){.types{grid-template-columns:repeat(2,1fr)} h1{font-size:25px} .card{padding:16px}}
 @media (prefers-reduced-motion:no-preference){.chip,.btn,.type{transition:background .12s,border-color .12s}}
@@ -187,10 +238,10 @@ function head(kind,stage){const id="h"+(++svgN),m=kind==="M"?3+stage*3.4:kind===
 function radar(st){const cx=150,cy=165,R=130,ax=[["관리",-90,st.care],["손질",30,st.styling],["트렌드",150,st.trend]],pt=(a,r)=>{const t=a*Math.PI/180;return[(cx+Math.cos(t)*r).toFixed(1),(cy+Math.sin(t)*r).toFixed(1)]};
  const ring=v=>ax.map(a=>pt(a[1],R*v/50).join(",")).join(" ");
  return `<svg viewBox="0 0 300 290" style="width:100%;max-width:340px" role="img" aria-label="관리 ${st.care}, 트렌드 ${st.trend}, 손질 ${st.styling} (50점 만점)">
- <polygon points="${ring(50)}" fill="#e6ebfb" stroke="#1f47c9" stroke-width="1"/>${[10,20,30,40].map(v=>`<polygon points="${ring(v)}" fill="none" stroke="#1f47c9" stroke-opacity=".3"/>`).join("")}
- ${ax.map(a=>`<line x1="${cx}" y1="${cy}" x2="${pt(a[1],R)[0]}" y2="${pt(a[1],R)[1]}" stroke="#1f47c9" stroke-opacity=".3"/>`).join("")}
- <polygon points="${ax.map(a=>pt(a[1],R*a[2]/50).join(",")).join(" ")}" fill="#1f47c9" fill-opacity=".55" stroke="#1f47c9" stroke-width="2"/>
- ${ax.map(a=>{const p=pt(a[1],R*a[2]/50);return `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#1f47c9"/>`}).join("")}
+ <polygon points="${ring(50)}" fill="#f4eee2" stroke="#806a3f" stroke-width="1"/>${[10,20,30,40].map(v=>`<polygon points="${ring(v)}" fill="none" stroke="#806a3f" stroke-opacity=".3"/>`).join("")}
+ ${ax.map(a=>`<line x1="${cx}" y1="${cy}" x2="${pt(a[1],R)[0]}" y2="${pt(a[1],R)[1]}" stroke="#806a3f" stroke-opacity=".3"/>`).join("")}
+ <polygon points="${ax.map(a=>pt(a[1],R*a[2]/50).join(",")).join(" ")}" fill="#806a3f" fill-opacity=".55" stroke="#806a3f" stroke-width="2"/>
+ ${ax.map(a=>{const p=pt(a[1],R*a[2]/50);return `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#806a3f"/>`}).join("")}
  <text x="150" y="22" text-anchor="middle" font-weight="600" font-size="14" fill="#16171a">관리 ${st.care}</text>
  <text x="282" y="262" text-anchor="end" font-weight="600" font-size="14" fill="#16171a">손질 ${st.styling}</text>
  <text x="18" y="262" font-weight="600" font-size="14" fill="#16171a">트렌드 ${st.trend}</text></svg>`}
@@ -293,12 +344,7 @@ function vConsult(){const sid=C.steps[C.idx],locked=LOCK[C.kindOfVisit].includes
  else if(sid==="privacy"){b=`<h1>개인정보 동의</h1>${PRIVACY.map(p=>`<div class="consent"><div><b>[${p.t}] ${p.req?'<span class="pill w">필수</span>':'<span class="pill n">선택</span>'}</b><p>${p.d}</p></div><label><input type="checkbox" data-chk="privacy" data-k="${p.k}" ${C.privacy[p.k]?"checked":""}>동의</label></div>`).join("")}`}
  else if(sid==="survey"){b=`<h1>사전 설문</h1><p style="max-width:65ch">블랭크유 헤어핏 증모술은 두피와 모질상태에 따른 맞춤 시술로서, 시술 전 꼭 필요한 두피 건강 상태를 확인하기 위해 사전 체크를 하고 있습니다.</p>
   ${SURVEY.map(q=>`<div class="q"><b>${q.t}</b>${q.text?`<input type="text" id="s-${q.k}" data-sv="${q.k}" value="${esc(C.survey[q.k]||"")}" style="max-width:420px" aria-label="샴푸 상품명">`:chips(C.survey,q.k,q.o,q.multi)}</div>`).join("")}`}
- else if(sid==="brand"){b=`<h1>브랜드 소개</h1><div class="grid2">
-  ${[["특허·디자인·상표","블랭크유가 보유한 특허, 디자인, 상표 등록 자료를 보여주는 자리입니다."],["시술 소개","헤어핏 증모술, SMP, 위그의 차이와 시술 과정을 설명하는 자리입니다."],["시술 전후 비교","동의를 받은 고객의 전후 사진을 보여주는 자리입니다."]].map(x=>`<div class="card stack"><h3>${x[0]}</h3><p>${x[1]}</p><p class="note">본사 자료 등록 전입니다. 이미지와 문구를 전달해 주시면 채워 넣습니다.</p></div>`).join("")}
-  <div class="card stack"><h3>자주 묻는 질문</h3>
-   <details><summary><b>증모술로 탈모가 치료되나요?</b></summary><p>아닙니다. 모발의 양을 일시적으로 보완해 스타일링 효과를 높이는 미용 시술입니다.</p></details>
-   <details><summary><b>시술 후 문제가 생기면요?</b></summary><p>시술 후 1개월 이내 발생하는 문제는 무상 A/S를 제공합니다.</p></details>
-   <details><summary><b>마음에 들지 않으면 환불되나요?</b></summary><p>사용한 모발은 재사용할 수 없어 만족 여부나 단순 변심으로 인한 환불은 되지 않습니다.</p></details></div></div>`}
+ else if(sid==="brand"){b=vBrand()}
  else if(sid==="photo"){b=`<h1>고객 사진 촬영</h1><p>점선 안에 얼굴과 정수리를 맞춰 촬영합니다. 태블릿에서는 버튼을 누르면 카메라가 열립니다.</p>
   <div class="grid2" style="max-width:760px">${[["front","정면"],["top","정수리"]].map(p=>`<div class="stack" style="gap:8px"><div class="shot">${C.photos[p[0]]?`<img src="${C.photos[p[0]]}" alt="${p[1]} 사진">`:`<span class="cap">${p[1]} 사진 없음</span>`}<span class="guide"></span></div>
    <label class="btn ghost" style="text-align:center">${C.photos[p[0]]?"다시 촬영":p[1]+" 촬영·업로드"}<input type="file" accept="image/*" capture="environment" data-photo="${p[0]}" id="ph-${p[0]}" hidden></label></div>`).join("")}</div>
@@ -318,8 +364,33 @@ function vConsult(){const sid=C.steps[C.idx],locked=LOCK[C.kindOfVisit].includes
   ${CONSENT.map(c=>`<div class="consent"><div><b>[${c.t}]</b><p style="max-width:70ch">${c.d}</p></div><label>동의<input type="checkbox" data-chk="consent" data-k="${c.k}" ${C.consent[c.k]?"checked":""}></label></div>`).join("")}
   <div class="row" style="justify-content:flex-end"><label class="row" style="gap:6px;font-weight:600">전체 동의<input type="checkbox" data-act-chk="allConsent" ${all?"checked":""}></label></div>`;nextLabel="상담 마무리"}
  return shell(`${rail}<div class="row" style="justify-content:space-between"><span class="note">${C.kindOfVisit==="new"?"신규":"재방문"} 상담 · ${esc(custName(C))}</span><button class="link" data-act="go" data-v="home">나중에 이어서 하기</button></div>
- <section class="card stack">${b}${UI.err?`<p class="err" role="alert">${esc(UI.err)}</p>`:""}
+ <section class="card stack${sid==="brand"?" brandcard":""}">${b}${UI.err?`<p class="err" role="alert">${esc(UI.err)}</p>`:""}
  <div class="foot"><button class="btn ghost" data-act="prev" ${C.idx===0?"disabled":""}>이전</button><span class="row">${locked?"":`<button class="link" data-act="skip">이 단계 건너뛰기</button>`}<button class="btn big" data-act="next">${nextLabel}</button></span></div></section>`)}
+function vBrand(){
+ const nums=[["5.5","만 건+","증모술 누적 시술"],["14","년+","증모술 기술 노하우"],["11","건+","기술·디자인 특허"],["90","%+","평균 재방문율"],["16","개","전국 지점"]];
+ const way=[["LISTEN","우리는 먼저 듣습니다","어떤 날이 불편했는지, 어떤 모습을 원하는지부터 묻습니다."],["CREATE","없던 해법을 만들었습니다","14년의 기술 노하우와 특허·디자인 11건으로 방법을 만들어 왔습니다."],["CHANGE","일상이 달라집니다","거울 앞에 서는 시간이 달라지고, 하루가 달라집니다."]];
+ const sols=[["HAIRFIT HAIR EXTENSION","헤어핏 증모술 MAN","숱이 줄어 볼륨이 아쉬운 남성","모발 한 올 한 올에 머리카락을 더해 원하는 스타일을 디자인합니다."],["HAIRFIT HAIR EXTENSION","헤어핏 증모술 WOMAN","여성 숱 고민, 항암 후 줄어든 숱, 손상모","풍성함과 기장을 채워 원하는 헤어스타일을 완성합니다."],["HAIRFIT WIG","헤어핏 위그","넓은 범위의 숱 고민","두상과 얼굴형, 생활 방식에 맞춰 디자인하는 패션 가발입니다."],["SCALPFIT SMP","스칼핏 SMP","두피가 비쳐 보이는 고민","헤어라인과 밀도감을 살리는 두피 문신입니다."],["ROOT SAVIOR","루트세이버","시술 후 집에서 이어가는 관리","두피부터 모발 끝까지 관리하는 홈케어 라인입니다."]];
+ const ba=[["ba-men.jpg","MAN","남성 증모술"],["ba-women.jpg","WOMAN","여성 · 항암 후 증모술"],["ba-damage-1.jpg","WOMAN","손상모 증모술"],["ba-wig.jpg","WIG","헤어핏 위그"]];
+ return `<div class="bx"><div class="wm">BLANK <span>YOU</span> · HAIR DESIGN HOUSE</div><div class="eb"><span>LIFE STYLE CHANGER</span><span>01</span></div>
+  <h2 class="hero">머리를 바꾸는 일이 아니라, 일상을 되찾는 일입니다.</h2>
+  <p>블랭크유(BLANK YOU)는 독일어로 빛나는을 뜻하는 blank와 당신을 뜻하는 you를 합친 이름입니다. 숱 고민으로 잃은 헤어 자신감을 증모술, 패션 가발, 두피 문신(SMP)으로 되찾아 드립니다.</p></div>
+ <div class="bx"><div class="eb"><span>IN NUMBERS</span><span>02</span></div><h2>다시 찾아오는 고객이 블랭크유를 증명합니다.</h2>
+  <div class="nums">${nums.map(n=>`<div><b>${n[0]}<small>${n[1]}</small></b><span>${n[2]}</span></div>`).join("")}</div>
+  <p style="font-size:14px">지점은 서울, 경기, 인천, 대전, 광주, 전주, 창원, 대구, 제주에 있습니다.</p></div>
+ <div class="bx"><div class="eb"><span>OUR WAY</span><span>03</span></div><h2>고민에서 변화까지, 블랭크유가 일하는 방식입니다.</h2>
+  <div class="way">${way.map(w=>`<div><i>${w[0]}</i><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join("")}</div></div>
+ <div class="bx"><div class="eb"><span>HAIR SOLUTIONS</span><span>04</span></div><h2>고민의 종류는 달라도, 맞는 방법이 있습니다.</h2>
+  <div class="sols">${sols.map((x,i)=>`<div class="sol"><i>0${i+1}</i><h3><small>${x[0]}</small>${x[1]}</h3><p><b>${x[2]}</b>${x[3]}</p></div>`).join("")}</div></div>
+ <div class="bx"><div class="eb"><span>BEFORE &amp; AFTER</span><span>05</span></div><h2>변화는 사진이 먼저 말해줍니다.</h2>
+  <div class="ba">${ba.map(x=>`<figure><img src="img/${x[0]}" alt="${x[2]} 시술 전후 사진" loading="lazy"><figcaption><span>${x[2]}</span><i>${x[1]}</i></figcaption></figure>`).join("")}</div>
+  <p style="font-size:14px">왼쪽이 시술 전, 오른쪽이 시술 후입니다. 결과는 모발 상태에 따라 다를 수 있습니다.</p></div>
+ <div class="bx"><div class="eb"><span>PATENTS &amp; DESIGNS</span><span>06</span></div><h2>특허와 디자인 등록으로 증명한 기술입니다.</h2>
+  <div class="pat"><div><b>증모 시술 방법 특허</b><span>헤어핏 증모술의 바탕이 되는 기술</span></div><div><b>붙임머리 특허</b><span>기장과 풍성함을 더하는 기술</span></div><div><b>디자인 등록</b><span>특허와 디자인을 합해 11건 이상 보유</span></div><div><b>SBS 생활의 달인 896회</b><span>붙임머리 달인으로 출연</span></div></div></div>
+ <div class="bx"><div class="eb"><span>FAQ</span><span>07</span></div><h2>자주 묻는 질문</h2><div class="bfaq">
+  <details><summary>증모술은 어떤 시술인가요</summary><p>모발의 양을 일시적으로 보완해 스타일링 효과를 높이는 미용 시술입니다. 탈모를 근본적으로 치료하는 방법은 아닙니다.</p></details>
+  <details><summary>시술 후 문제가 생기면 어떻게 하나요</summary><p>시술 후 1개월 이내에 생기는 문제는 무상 A/S를 제공합니다. 오래 유지할 수 있도록 관리 방법도 함께 안내해 드립니다.</p></details>
+  <details><summary>마음에 들지 않으면 환불되나요</summary><p>증모술에 사용한 모발은 재사용할 수 없어, 만족 여부나 단순 변심으로 인한 환불은 어렵습니다. 그래서 시술 전에 충분히 상담합니다.</p></details></div></div>
+ <div class="bx end"><div class="ln"></div><h2>당신의 일상이 달라질 차례입니다.</h2></div>`}
 function vProposal(u){const st=STYLES.find(s=>s.n===C.styleId),t=C.type;
  if(C.special)return `<h1>${esc(u?u.name:"고객")}님을 위한 맞춤형 제안</h1><p class="banner">원형탈모·흉터성·모발이식 고객으로 표시되어 표준 견적을 내지 않습니다. 별도 상담 내용을 적어 주세요.</p><label class="f">별도 상담 메모<textarea id="memo" rows="4" data-rootv="memo">${esc(C.memo||"")}</textarea></label>`;
  const ds=discountList(C.code),rows=["best","min"].map(o=>({o,q:quote(C,o)}));
