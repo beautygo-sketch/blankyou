@@ -71,15 +71,15 @@ table.sch{width:100%;min-width:680px;border-collapse:collapse;table-layout:fixed
 @media (max-width:640px){
   .has-img .sch-img{display:none}
   .m-only{display:block}
-  .sch-wrap.m-only{margin-left:-20px;margin-right:-20px;border-left:0;border-right:0;border-radius:0;overflow:visible}
-  .sch-wrap.m-only table.sch{min-width:0}
-  .sch-wrap.m-only .sch th,.sch-wrap.m-only .sch td{padding:12px 2px}
-  .sch-wrap.m-only .sch thead th{font-size:3.5vw;line-height:1.35}
-  .sch-wrap.m-only .sch tbody th{width:17%;font-size:3.5vw;line-height:1.35}
-  .sch-wrap.m-only .sch tbody th small{font-size:2.7vw;font-weight:500}
-  .sch-wrap.m-only .sch .cell b{font-size:3.7vw;line-height:1.35}
-  .sch-wrap.m-only .sch .cell span{font-size:3.3vw;white-space:nowrap;letter-spacing:-.01em}
-  .sch-wrap.m-only .sch tr.rec th{padding-top:20px}
+  .sch-wrap.m-only,.sch-wrap.fit{margin-left:-20px;margin-right:-20px;border-left:0;border-right:0;border-radius:0;overflow:visible}
+  .sch-wrap.m-only table.sch,.sch-wrap.fit table.sch{min-width:0}
+  .sch-wrap.m-only .sch th,.sch-wrap.fit .sch th,.sch-wrap.m-only .sch td,.sch-wrap.fit .sch td{padding:12px 2px}
+  .sch-wrap.m-only .sch thead th,.sch-wrap.fit .sch thead th{font-size:3.5vw;line-height:1.35}
+  .sch-wrap.m-only .sch tbody th,.sch-wrap.fit .sch tbody th{width:17%;font-size:3.5vw;line-height:1.35}
+  .sch-wrap.m-only .sch tbody th small,.sch-wrap.fit .sch tbody th small{font-size:2.7vw;font-weight:500}
+  .sch-wrap.m-only .sch .cell b,.sch-wrap.fit .sch .cell b{font-size:3.7vw;line-height:1.35}
+  .sch-wrap.m-only .sch .cell span,.sch-wrap.fit .sch .cell span{font-size:3.3vw;white-space:nowrap;letter-spacing:-.01em}
+  .sch-wrap.m-only .sch tr.rec th,.sch-wrap.fit .sch tr.rec th{padding-top:20px}
 }
 .note{margin-top:12px;font-size:15px;color:var(--sub)}
 /* courses */
@@ -177,7 +177,7 @@ function schedule(){
   return h+'</tbody></table></div>';
   }
   if(imgHtml)return '<div class="has-img">'+imgHtml+table('m-only')+(S.scheduleNote?'<p class="note m-only">'+esc(S.scheduleNote)+'</p>':'')+'</div>';
-  var h=table('')+'<div class="days">';
+  var h=table('fit')+'<div class="days">';
   dates.forEach(function(d){
     h+='<div class="day"><h3>'+esc(d)+'</h3><ul>'+S.sessions.filter(function(s){return s.date===d}).map(function(s){
       return '<li'+(/^단과/.test(s.row)?' class="dan"':'')+'><div><b>'+esc(s.row)+'</b><em>'+esc(s.title)+'</em></div><span>'+esc(s.time)+'</span></li>'}).join('')+'</ul></div>';
